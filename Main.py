@@ -14,10 +14,10 @@ async def on_ready():
     print(f'Bot conectado como {bot.user}')
 @bot.command()
 async def ofertas(ctx):
-url = f"https://api.steampowered.com/ISteamApps/GetAppList/v2/"
-response = requests.get(url)
-if response.status_code == 200:
-await ctx.send("Conectado à API da Steam!")
-else:
-await ctx.send("Falha ao conectar na API da Steam.")
+    url = f"https://api.steampowered.com/ISteamApps/GetAppList/v2/"
+    response = requests.get(url)
+    if response.status_code == 200:
+    await ctx.send("Conectado à API da Steam!")
+    else:
+    await ctx.send("Falha ao conectar na API da Steam.")
 bot.run(TOKEN)
