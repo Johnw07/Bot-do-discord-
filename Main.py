@@ -11,7 +11,7 @@ intents.message_content = True
 bot = commands.Bot(command_prefix='!', intents=intents)
 @bot.event
 async def on_ready():
-print(f'Bot conectado como {bot.user}')
+    print(f'Bot conectado como {bot.user}')
 @bot.command()
 async def ofertas(ctx):
 url = f"https://api.steampowered.com/ISteamApps/GetAppList/v2/"
