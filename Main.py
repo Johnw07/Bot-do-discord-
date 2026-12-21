@@ -177,3 +177,46 @@ async def start_health_server_if_needed():
     app.router.add_get("/health", health)
     runner = web.AppRunner(app)
     await runner
+
+.setup()
+    site = web.TCPSite(runner, "0.0.0.0", int(port))
+    await site.start()
+    log.info("Healthcheck HTTP ouvindo na porta %s", port)
+    return runner
+
+
+async def main():
+    token = os.environ.get("DISCORD_TOKEN", "").strip()
+    if not token:
+        print(
+            "ERRO: variável de ambiente DISCORD_TOKEN não definida.\n"
+            "No Render: Settings → Environment → adicione DISCORD_TOKEN "
+            "com o token novo do bot (nunca cole o token em código, .env "
+            "commitado ou chat).",
+            file=sys.stderr,
+        )
+        return 2
+    if not os.environ.get("STEAM_API_KEY"):
+        log.info(
+            "STEAM_API_KEY não definida — ok, as ofertas em destaque "
+            "não precisam de chave."
+        )
+    await start_health_server_if_needed()
+    try:
+        await bot.start(token)
+    except discord.LoginFailure:
+        print(
+            "ERRO: o Discord recusou o DISCORD_TOKEN. Gere um token novo "
+            "no Developer Portal (Bot → Reset Token) e atualize a variável "
+            "no Render.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(asyncio.run(main()))
+    except KeyboardInterrupt:
+        pass
