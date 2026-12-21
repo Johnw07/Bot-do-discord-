@@ -176,9 +176,7 @@ async def start_health_server_if_needed():
     app.router.add_get("/", health)
     app.router.add_get("/health", health)
     runner = web.AppRunner(app)
-    await runner
-
-.setup()
+    await runner.setup()
     site = web.TCPSite(runner, "0.0.0.0", int(port))
     await site.start()
     log.info("Healthcheck HTTP ouvindo na porta %s", port)
